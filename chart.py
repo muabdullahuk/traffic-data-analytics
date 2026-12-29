@@ -1,10 +1,18 @@
 """Generate a self-contained, offline traffic viewer."""
-from traffic import surveys
+import json
+import sys
 from pathlib import Path
 from datetime import date
 
 parts = []
-for row, elm, hanley in surveys():
+if "--source" in sys.argv:
+    from traffic import surveys
+    records = surveys()
+    if not records:
+        sys.exit("Missing private surveys in data/")
+else:
+    records = json.loads(Path(__file__).with_name("hourly.json").read_text())
+for row, elm, hanley in records:
     day = date.fromisoformat(row['date']).strftime('%d June')
     bars = []
     for h, (a,b) in enumerate(zip(elm,hanley)):

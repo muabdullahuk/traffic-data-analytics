@@ -56,6 +56,8 @@ def surveys():
 if __name__ == "__main__":
     import sys
     results = surveys()
-    writer = csv.DictWriter(sys.stdout, fieldnames=list(results[0][0]))
+    if not results:
+        sys.exit("No traffic surveys in data/. See README.md for the offline example.")
+    writer = csv.DictWriter(sys.stdout, fieldnames=list(results[0][0]), lineterminator="\n")
     writer.writeheader()
     writer.writerows(row for row, _, _ in results)

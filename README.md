@@ -12,11 +12,13 @@ The revised analysis separates junctions, counts distinct clock hours with any r
 
 ## Run locally
 
-Use Python 3.11+ and the original three traffic_dataDDMMYYYY.csv files under data/. Expected fields are listed in traffic.py. Five regression tests check the supplied surveys. No external libraries are required.
+With Python 3.11+, run `python chart.py` to rebuild the offline chart from [hourly counts](hourly.json). Each entry contains the daily summary followed by 24 counts for Elm and 24 for Hanley, starting at midnight. Zero counts cannot distinguish a quiet hour from a gap in recording.
+
+To verify against the original three traffic_dataDDMMYYYY.csv files, place authorised copies under the ignored `data/` directory and run the commands below. Without these files four source-dependent tests skip. The aggregate and sample checks run offline.
 
 ```bash
 python traffic.py
-python chart.py
+python chart.py --source
 python -m unittest -v
 ```
 
