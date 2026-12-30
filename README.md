@@ -10,6 +10,10 @@ Across 2,472 vehicle observations, Hanley Highway peaked at 18:00 on both 15 and
 
 The revised analysis separates junctions, counts distinct clock hours with any reported rain and includes motorcycles, bicycles and scooters. The source spells bus as Buss. Open [the offline chart](traffic.html) in a browser after downloading. [Aggregate CSV](summary.csv) is available without the source files.
 
+## Coverage check
+
+On 16 June, Elm recorded 52 vehicles and Hanley recorded 49. On 15 June those figures were 494 and 543. Both junctions show the drop, so check survey hours at both sites before using 16 June for staffing or capacity decisions. The three dates alone cannot distinguish a change in demand from a recording gap.
+
 ## Run locally
 
 With Python 3.11+, run `python chart.py` to rebuild the offline chart from [hourly counts](hourly.json). Each entry contains the daily summary followed by 24 counts for Elm and 24 for Hanley, starting at midnight. Zero counts cannot distinguish a quiet hour from a gap in recording.
